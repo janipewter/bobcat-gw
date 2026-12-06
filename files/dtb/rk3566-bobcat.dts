@@ -7,6 +7,11 @@
  * interrupt on GPIO2_B2, and Rockchip's vendor wireless-wlan node disabled so it no longer
  * claims that pin. Without this, brcmfmac could jam the SDIO bus at boot and hang the board.
  *
+ * bobcat-gw also adds eee-broken-100tx to the Ethernet PHY (YT8512), so it never advertises
+ * Energy-Efficient Ethernet. With EEE the link drops and comes back every few seconds on
+ * switches that use EEE (sicXnull/Bobcat-Armbian#5), and some 2.5G switch ports (TP-Link
+ * SG3428X-M2) never finish autonegotiation with it at all.
+ *
  * files/dtb/rk3566-bobcat.dtb is built from this file:
  *   dtc -I dts -O dtb -o rk3566-bobcat.dtb rk3566-bobcat.dts
  * tools/install-dtb.sh installs it (install.sh and tools/build-image.sh call it).
@@ -1001,6 +1006,7 @@
 			ethernet-phy@0 {
 				compatible = "ethernet-phy-ieee802.3-c22";
 				reg = <0x00>;
+				eee-broken-100tx;
 				status = "okay";
 				phandle = <0x51>;
 			};
