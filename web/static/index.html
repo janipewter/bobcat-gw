@@ -400,17 +400,17 @@ body.login-mode { background:
           </div>
           <div class="w-l" id="bs-token-wrap">
             <label for="bs-token">API key</label>
-            <input type="password" id="bs-token" autocomplete="off" placeholder="NNSXS....">
-            <button type="button" class="linkbtn file-load" data-target="bs-token" data-kind="token" data-accept=".key,.txt,text/plain">Upload a file…</button>
+            <input type="password" id="bs-token" autocomplete="off" placeholder="Starts with NNSXS.">
+            <button type="button" class="linkbtn file-load" data-target="bs-token" data-kind="token" data-accept=".key,.txt,text/plain">Upload a file</button>
             <div class="hint">Paste the key, or upload the <code>tc.key</code> (LNS) or <code>cups.key</code> (CUPS) file downloaded from the TTN console. For TTN, an LNS key needs <i>Link as Gateway to a Gateway Server</i>. A CUPS key needs <i>View gateway information</i>, <i>Edit basic gateway settings</i> and <i>Retrieve secrets associated with a gateway</i>, and TTN then supplies the LNS key itself.</div>
           </div>
         </div>
         <div id="bs-tls-wrap">
-          <label for="bs-cert">Client certificate (PEM)</label><textarea id="bs-cert" class="w-xl" spellcheck="false"></textarea><button type="button" class="linkbtn file-load" data-target="bs-cert" data-kind="pem" data-accept=".pem,.crt,.cer,.key,.trust,.txt">Upload a file…</button>
-          <label for="bs-key">Client private key (PEM)</label><textarea id="bs-key" class="w-xl" spellcheck="false" placeholder="Leave unchanged to keep the stored key"></textarea><button type="button" class="linkbtn file-load" data-target="bs-key" data-kind="pem" data-accept=".pem,.crt,.cer,.key,.trust,.txt">Upload a file…</button>
+          <label for="bs-cert">Client certificate (PEM)</label><textarea id="bs-cert" class="w-xl" spellcheck="false"></textarea><button type="button" class="linkbtn file-load" data-target="bs-cert" data-kind="pem" data-accept=".pem,.crt,.cer,.key,.trust,.txt">Upload a file</button>
+          <label for="bs-key">Client private key (PEM)</label><textarea id="bs-key" class="w-xl" spellcheck="false" placeholder="Leave unchanged to keep the stored key"></textarea><button type="button" class="linkbtn file-load" data-target="bs-key" data-kind="pem" data-accept=".pem,.crt,.cer,.key,.trust,.txt">Upload a file</button>
         </div>
         <label for="bs-trust">Server CA certificate (PEM, optional)</label>
-        <textarea id="bs-trust" class="w-xl" spellcheck="false" placeholder="Empty: use the system CA bundle (works for TTN and other public certificates)"></textarea><button type="button" class="linkbtn file-load" data-target="bs-trust" data-kind="pem" data-accept=".pem,.crt,.cer,.key,.trust,.txt">Upload a file…</button>
+        <textarea id="bs-trust" class="w-xl" spellcheck="false" placeholder="Empty: use the system CA bundle (works for TTN and other public certificates)"></textarea><button type="button" class="linkbtn file-load" data-target="bs-trust" data-kind="pem" data-accept=".pem,.crt,.cer,.key,.trust,.txt">Upload a file</button>
       </div>
 
       <div id="f-mqtt" class="backend-fields">
@@ -424,9 +424,9 @@ body.login-mode { background:
           <div class="w-m"><label for="mq-json">Payload encoding</label><select id="mq-json"><option value="false">Protobuf (default)</option><option value="true">JSON</option></select></div>
         </div>
         <details style="margin-top:10px"><summary class="sub">TLS certificates</summary>
-          <label for="mq-ca">CA certificate (PEM)</label><textarea id="mq-ca" class="w-xl" spellcheck="false"></textarea><button type="button" class="linkbtn file-load" data-target="mq-ca" data-kind="pem" data-accept=".pem,.crt,.cer,.key,.trust,.txt">Upload a file…</button>
-          <label for="mq-cert">Client certificate (PEM)</label><textarea id="mq-cert" class="w-xl" spellcheck="false"></textarea><button type="button" class="linkbtn file-load" data-target="mq-cert" data-kind="pem" data-accept=".pem,.crt,.cer,.key,.trust,.txt">Upload a file…</button>
-          <label for="mq-key">Client key (PEM)</label><textarea id="mq-key" class="w-xl" spellcheck="false" placeholder="Leave unchanged to keep the stored key"></textarea><button type="button" class="linkbtn file-load" data-target="mq-key" data-kind="pem" data-accept=".pem,.crt,.cer,.key,.trust,.txt">Upload a file…</button>
+          <label for="mq-ca">CA certificate (PEM)</label><textarea id="mq-ca" class="w-xl" spellcheck="false"></textarea><button type="button" class="linkbtn file-load" data-target="mq-ca" data-kind="pem" data-accept=".pem,.crt,.cer,.key,.trust,.txt">Upload a file</button>
+          <label for="mq-cert">Client certificate (PEM)</label><textarea id="mq-cert" class="w-xl" spellcheck="false"></textarea><button type="button" class="linkbtn file-load" data-target="mq-cert" data-kind="pem" data-accept=".pem,.crt,.cer,.key,.trust,.txt">Upload a file</button>
+          <label for="mq-key">Client key (PEM)</label><textarea id="mq-key" class="w-xl" spellcheck="false" placeholder="Leave unchanged to keep the stored key"></textarea><button type="button" class="linkbtn file-load" data-target="mq-key" data-kind="pem" data-accept=".pem,.crt,.cer,.key,.trust,.txt">Upload a file</button>
         </details>
       </div>
 
@@ -474,7 +474,7 @@ body.login-mode { background:
               <div class="w-m"><label for="wifi-domain">Server domain (optional)</label><input type="text" id="wifi-domain" spellcheck="false" autocapitalize="none" placeholder="radius.example.org"><div class="hint">The server's certificate must be for this domain or a subdomain of it.</div></div>
             </div>
             <div id="wifi-ca-wrap">
-              <label for="wifi-ca-pem">CA certificate (PEM)</label><textarea id="wifi-ca-pem" class="w-xl" spellcheck="false"></textarea><button type="button" class="linkbtn file-load" data-target="wifi-ca-pem" data-kind="pem" data-accept=".pem,.crt,.cer,.txt">Upload a file…</button>
+              <label for="wifi-ca-pem">CA certificate (PEM)</label><textarea id="wifi-ca-pem" class="w-xl" spellcheck="false"></textarea><button type="button" class="linkbtn file-load" data-target="wifi-ca-pem" data-kind="pem" data-accept=".pem,.crt,.cer,.txt">Upload a file</button>
             </div>
             <div class="hint" id="wifi-ca-hint"></div>
           </div>
@@ -496,9 +496,11 @@ body.login-mode { background:
         <div id="ts-form">
           <div class="row">
             <div class="w-m"><label for="ts-host">Device name</label><input type="text" id="ts-host" autocomplete="off"><div class="hint">Shown in your Tailscale admin console.</div></div>
-            <div class="w-l"><label for="ts-key">Auth key (optional)</label><input type="password" id="ts-key" autocomplete="off" placeholder="tskey-auth-..."><div class="hint">Leave empty to log in with a link instead. The key is used once and not stored.</div></div>
+            <div class="w-l"><label for="ts-key">Auth key (optional)</label><input type="password" id="ts-key" autocomplete="off" placeholder="Starts with tskey-auth-"><div class="hint">Leave empty to log in with a link instead. The key is used once and not stored.</div></div>
           </div>
           <label class="choice" style="display:inline-block;margin-top:10px"><input type="checkbox" id="ts-ssh"> <b>Tailscale SSH</b> <span>Allow SSH to this gateway over Tailscale, authenticated by your tailnet.</span></label>
+          <div><label class="choice" style="display:inline-block;margin-top:8px"><input type="checkbox" id="ts-https"> <b>Tailscale HTTPS</b> <span>Serve this web UI over HTTPS on your tailnet, with a real certificate.</span></label></div>
+          <div class="sub" id="ts-https-note"></div>
         </div>
         <div class="actions">
           <button class="btn primary" type="button" id="ts-up">Connect</button>
@@ -518,21 +520,21 @@ body.login-mode { background:
         <div class="card"><h3>Updates</h3>
           <dl class="kv"><dt>bobcat-gw</dt><dd id="upd-ver"></dd></dl>
           <div class="sub" id="upd-status" style="margin-top:8px"></div>
-          <div class="actions"><button class="btn" id="upd-check">Check now</button><button class="btn primary" id="upd-go" hidden>Update…</button></div>
+          <div class="actions"><button class="btn" id="upd-check">Check now</button><button class="btn primary" id="upd-go" hidden>Update</button></div>
           <h3 style="margin-top:22px">Boot safety (package holds)</h3><div id="s-holds"></div>
         </div>
         <form class="card" id="tz-form">
           <h3>Time</h3>
-          <div id="time-status" class="sub">Checking…</div>
+          <div id="time-status" class="sub">Checking</div>
           <label for="tz-sel">Time zone</label>
           <div style="display:flex;gap:8px">
-            <select id="tz-sel" style="flex:1;min-width:0" title="Used for all times in this web UI and in the service logs"><option>Loading…</option></select>
+            <select id="tz-sel" style="flex:1;min-width:0" title="Used for all times in this web UI and in the service logs"><option>Loading</option></select>
             <button class="btn primary" type="submit">Save</button>
           </div>
           <div class="hint" id="tz-msg" style="margin-top:12px"></div>
         </form>
         <div class="card"><h3>Services</h3><dl class="kv" id="s-services"></dl><dl class="kv" id="s-ssh" style="margin-top:3px"></dl>
-          <div class="actions"><button class="btn" id="s-restart">Restart gateway services</button><button class="btn" id="s-ssh-btn">Enable SSH…</button><button class="btn danger" id="s-reboot">Reboot gateway</button></div>
+          <div class="actions"><button class="btn" id="s-restart">Restart gateway services</button><button class="btn" id="s-ssh-btn">Enable SSH</button><button class="btn danger" id="s-reboot">Reboot gateway</button></div>
           <div class="sub" id="s-msg"></div>
         </div>
       </div>
@@ -677,7 +679,7 @@ function toast(text, kind) {
   $("toasts").appendChild(t);
   setTimeout(close, kind === "err" ? 8000 : 4000);
 }
-// "Upload a file…" next to key and certificate fields: reads the file in the browser and
+// "Upload a file" next to key and certificate fields: reads the file in the browser and
 // fills the field; nothing is sent until the form is saved.
 document.addEventListener("click", (e) => {
   const b = e.target.closest(".file-load");
@@ -779,7 +781,7 @@ $("login-form").addEventListener("submit", async (e) => {
     if ($("login-pw").value.length < 8) { loginError("Use at least 8 characters."); return; }
     if ($("login-pw").value !== $("setup-pw2").value) { loginError("The passwords don't match."); return; }
   }
-  btn.classList.add("busy"); btn.disabled = true; $("login-btn-text").textContent = setupMode ? "Saving…" : "Signing in…";
+  btn.classList.add("busy"); btn.disabled = true; $("login-btn-text").textContent = setupMode ? "Saving" : "Signing in";
   try {
     if (setupMode) await api("/api/password", {new: $("login-pw").value});
     else await api("/api/login", {password: $("login-pw").value});
@@ -1117,7 +1119,7 @@ $("lns-form").addEventListener("submit", async (e) => {
       !(await confirmDialog({title: "Change the frequency plan?", ok: "Change plan",
         text: [`The radio switches from ${oldPlan} to ${newPlan}.`,
                "Only use the plan for the country the gateway is in. Devices on another plan will not be heard."]}))) return;
-  $("lns-save").disabled = true; setMsg($("lns-msg"), "Applying…", "busy");
+  $("lns-save").disabled = true; setMsg($("lns-msg"), "Applying", "busy");
   try {
     const r = await api("/api/config", body), ls = r.location_sync;
     setMsg($("lns-msg"), "Saved. The backend is restarting; watch the dashboard." + (ls && ls.result === "ok" ? " " + ls.message : ""), "ok");
@@ -1190,7 +1192,7 @@ function renderWifi(w) {
   const st = w.state || "";
   const [lvl, txt] = !w.present ? (w.needs_reboot ? ["warning", "Turns on at the next reboot"] : ["off", w.blocked ? "Switched off" : "No WiFi adapter found"])
     : st === "connected" ? ["good", "Connected" + (w.ssid ? " to " + w.ssid : "")]
-    : st.startsWith("connecting") ? ["warning", "Connecting…"]
+    : st.startsWith("connecting") ? ["warning", "Connecting"]
     : st === "unavailable" ? ["off", "WiFi is off (radio disabled)"]
     : ["off", w.profile ? `Not connected${w.profile.ssid ? " (" + w.profile.ssid + ")" : ""}` : "Not set up"];
   $("wifi-status").innerHTML = statusBadge(lvl, txt);
@@ -1221,7 +1223,7 @@ async function wifiForget(name) {
   const ours = name === WIFI_CON;
   if (!await confirmDialog({title: `Forget ${ours ? "this WiFi network" : name}?`, ok: "Forget", danger: true,
     text: "The gateway disconnects from it and won't connect again by itself."})) return;
-  setMsg($("wifi-msg"), "Working…", "busy");
+  setMsg($("wifi-msg"), "Working", "busy");
   try {
     const r = await api("/api/action", {action: "wifi_forget", name});
     setMsg($("wifi-msg"), r.message, "ok");
@@ -1233,7 +1235,7 @@ async function wifiForget(name) {
 $("wifi-others").addEventListener("click", (e) => { const b = e.target.closest("[data-forget]"); if (b) wifiForget(b.dataset.forget); });
 $("wifi-forget").addEventListener("click", () => wifiForget(WIFI_CON));
 $("wifi-scan").addEventListener("click", async () => {
-  setMsg($("wifi-msg"), "Scanning…", "busy");
+  setMsg($("wifi-msg"), "Scanning", "busy");
   try {
     const r = await api("/api/action", {action: "wifi_scan"}), nets = r.networks;
     $("wifi-ssids").innerHTML = nets.map((n) => `<option value="${esc(n.ssid)}">`).join("");
@@ -1264,7 +1266,7 @@ $("wifi-card").addEventListener("submit", async (e) => {
   // Changing the WiFi this page is reached over can cut it off
   if (WIFI && WIFI.ipv4.includes(location.hostname) && !await confirmDialog({title: "Change the WiFi you're connected over?",
     ok: "Save and connect", text: "This page reaches the gateway over its WiFi. If the new settings don't work, you'll need Ethernet (or Tailscale) to get back in."})) return;
-  setMsg($("wifi-msg"), "Connecting… (this can take up to a minute)", "busy");
+  setMsg($("wifi-msg"), "Connecting (this can take up to a minute)", "busy");
   try {
     const r = await api("/api/action", {action: "wifi_connect", wifi});
     setMsg($("wifi-msg"), r.message, "ok");
@@ -1299,16 +1301,18 @@ async function loadTailscale() {
     login.innerHTML = `Open this link to log in: <a href="${esc(t.auth_url)}" target="_blank" rel="noopener">${esc(t.auth_url)}</a>`;
     login.classList.remove("hidden");
   } else login.classList.add("hidden");
+  $("ts-https").checked = !!t.https;
+  setMsg($("ts-https-note"), t.state === "connected" ? t.https_note : "", "err");
   if (!tsFormLoaded) { $("ts-host").value = t.hostname; $("ts-host").placeholder = t.default_hostname || ""; $("ts-ssh").checked = t.ssh; tsFormLoaded = true; }
   const on = t.installed;
-  ["ts-up", "ts-down", "ts-logout"].forEach((id) => ($(id).disabled = !on));
+  ["ts-up", "ts-down", "ts-logout", "ts-https"].forEach((id) => ($(id).disabled = !on));
   if (!on) setMsg($("ts-msg"), "Not installed. Re-run install.sh without --no-tailscale.", "err");
   $("ts-down").disabled = !on || t.state === "stopped" || t.state === "needs-login";
   if (tab === "net" && ["needs-login", "connecting", "starting"].includes(t.state)) tsTimer = setTimeout(loadTailscale, 3000);
   else if (tab === "net") tsTimer = setTimeout(loadTailscale, 15000);
 }
 async function tsAction(action, extra) {
-  setMsg($("ts-msg"), "Working…", "busy");
+  setMsg($("ts-msg"), "Working", "busy");
   try {
     const r = await api("/api/action", Object.assign({action}, extra || {}));
     setMsg($("ts-msg"), r.message || "Done.", "ok"); $("ts-key").value = "";
@@ -1317,6 +1321,7 @@ async function tsAction(action, extra) {
 }
 $("ts-up").addEventListener("click", () => tsAction("ts_up", {hostname: $("ts-host").value.trim(), ssh: $("ts-ssh").checked, authkey: $("ts-key").value.trim()}));
 $("ts-down").addEventListener("click", () => tsAction("ts_down"));
+$("ts-https").addEventListener("change", (e) => tsAction("ts_https", {on: e.target.checked}));
 $("ts-logout").addEventListener("click", async () => {
   if (await confirmDialog({title: "Log out of Tailscale?", ok: "Log out", danger: true,
     text: "This gateway leaves your tailnet. Reconnecting needs a new login or auth key."})) tsAction("ts_logout");
@@ -1389,7 +1394,7 @@ async function loadLog() {
 $("log-unit").addEventListener("change", loadLog);
 $("log-refresh").addEventListener("click", loadLog);
 $("s-restart").addEventListener("click", async () => {
-  setMsg($("s-msg"), "Restarting…", "busy");
+  setMsg($("s-msg"), "Restarting", "busy");
   try { await api("/api/action", {action: "restart"}); setMsg($("s-msg"), "Restarted.", "ok"); refresh(); } catch (err) { setMsg($("s-msg"), err.message, "err"); }
 });
 // SSH: off on the ready-made image until enabled here, with a root password and/or key
@@ -1398,7 +1403,7 @@ async function loadSsh() {
   try { SSH = await api("/api/ssh"); } catch (e) { return; }
   const how = [SSH.root_password ? "root password" : "", SSH.keys ? `${SSH.keys} key${SSH.keys > 1 ? "s" : ""}` : ""].filter(Boolean).join(" + ");
   $("s-ssh").innerHTML = `<dt>SSH</dt><dd>${statusBadge(SSH.active ? "good" : "off", SSH.active ? "on" : "off")}${SSH.active && how ? ` <span class="muted">· ${esc(how)}</span>` : ""}</dd>`;
-  $("s-ssh-btn").textContent = SSH.active ? "Disable SSH" : "Enable SSH…";
+  $("s-ssh-btn").textContent = SSH.active ? "Disable SSH" : "Enable SSH";
 }
 $("s-ssh-btn").addEventListener("click", async () => {
   if (SSH && SSH.active) {
@@ -1442,7 +1447,7 @@ document.addEventListener("submit", async (e) => {
     $("hostname").textContent = r.hostname; $("login-host").textContent = r.hostname;
     document.title = `${r.hostname} · Bobcat Gateway`;
     if (r.hostname !== old && location.hostname.toLowerCase() === `${old}.local`) {
-      toast(`Renamed to ${r.hostname}. Moving to ${r.hostname}.local…`);
+      toast(`Renamed to ${r.hostname}. Moving to ${r.hostname}.local.`);
       setTimeout(() => { location.href = `http://${r.hostname}.local/`; }, 3000);
     } else toast(`Renamed to ${r.hostname}.`);
     loadSystem();
@@ -1462,8 +1467,8 @@ $("s-reboot").addEventListener("click", async () => {
     let up = false;
     try { up = (await fetch("/api/session", {cache: "no-store", signal: AbortSignal.timeout(4000)})).ok; } catch (e) { up = false; }
     const secs = Math.round((Date.now() - t0) / 1000);
-    if (!up && !wentDown) { wentDown = true; st.innerHTML = "Gateway is restarting… (" + live("elapsed", t0 / 1000) + ")"; }
-    if (up && (wentDown || secs > 90)) { st.textContent = "The gateway is back. Reloading…"; setTimeout(() => location.reload(), 1500); return; }
+    if (!up && !wentDown) { wentDown = true; st.innerHTML = "Gateway is restarting (" + live("elapsed", t0 / 1000) + ")"; }
+    if (up && (wentDown || secs > 90)) { st.textContent = "The gateway is back. Reloading."; setTimeout(() => location.reload(), 1500); return; }
     if (secs > 300) {
       st.className = "msg err";
       st.textContent = "The gateway has not come back after 5 minutes. Unplug its power for at least 60 seconds, then plug it back in.";
@@ -1481,7 +1486,7 @@ async function loadUpdate(force) {
   if (!UPD_WATCH) {
     try { if ((await api("/api/update/status")).running) watchUpdate(null); } catch (e) {}
   }
-  if (force) setMsg(el, "Checking GitHub…", "busy");
+  if (force) setMsg(el, "Checking GitHub", "busy");
   try { UPD = await api("/api/update/check" + (force ? "?force=1" : "")); } catch (e) { setMsg(el, e.message, "err"); return; }
   go.hidden = !UPD.available;
   el.className = "sub";
@@ -1489,7 +1494,7 @@ async function loadUpdate(force) {
   if (UPD.error) el.innerHTML = esc(UPD.error) + checked;
   else if (UPD.available) {
     el.innerHTML = `<b>${esc(UPD.latest)}</b> is available. <a href="${esc(UPD.url)}" target="_blank" rel="noopener">What's new</a>`;
-    go.textContent = `Update to ${UPD.latest}…`;
+    go.textContent = `Update to ${UPD.latest}`;
   } else el.innerHTML = `Up to date${checked}`;
 }
 $("upd-check").addEventListener("click", () => loadUpdate(true));
@@ -1508,7 +1513,7 @@ function watchUpdate(tag) {
   const busy = (text) => { st.className = "busy"; st.innerHTML = `${text} (${live("elapsed", t0 / 1000)})`; };
   $("upd-title").textContent = tag ? `Updating to ${tag}` : "Updating bobcat-gw";
   log.textContent = "";
-  busy("Downloading and installing…");
+  busy("Downloading and installing");
   let finished = false;
   $("upd-close").onclick = () => { d.close(); if (finished) location.reload(); };
   d.showModal();
@@ -1516,13 +1521,13 @@ function watchUpdate(tag) {
     let s = null, r = null;
     try { r = await fetch("/api/update/status", {cache: "no-store", signal: AbortSignal.timeout(5000)}); if (r.ok) s = await r.json(); } catch (e) {}
     if (r && r.status === 401) { location.reload(); return; }   // signed out: sign in, and this dialog comes back
-    if (!s) busy("The web UI is restarting…");
+    if (!s) busy("The web UI is restarting");
     else {
       const atEnd = log.scrollTop + log.clientHeight >= log.scrollHeight - 4;
       log.textContent = s.log;
       if (atEnd) log.scrollTop = log.scrollHeight;
       if (!s.running && s.result === "ok") {
-        finished = true; st.className = "sub"; st.textContent = "Update finished. Reloading…";
+        finished = true; st.className = "sub"; st.textContent = "Update finished. Reloading.";
         setTimeout(() => location.reload(), 2500); return;
       }
       if (!s.running && (s.result === "failed" || Date.now() - t0 > 15000)) {
@@ -1532,7 +1537,7 @@ function watchUpdate(tag) {
                                                : "The update stopped unexpectedly. The log is in /var/log/bobcat-gw-update.log.";
         return;
       }
-      busy("Downloading and installing…");
+      busy("Downloading and installing");
     }
     if (Date.now() - t0 > 30 * 60 * 1000) { st.className = "msg err"; st.textContent = "The update is taking unusually long. Check /var/log/bobcat-gw-update.log over SSH."; return; }
     setTimeout(poll, 2000);
@@ -1565,7 +1570,7 @@ start();
       <h2>Enable SSH</h2>
       <p>Log in as <code>root</code> with the same password as this web UI. You can also add a public key.</p>
       <label for="ssh-key" style="margin-top:0">Public key (optional)</label>
-      <textarea id="ssh-key" spellcheck="false" placeholder="ssh-ed25519 AAAA... you@laptop" style="min-height:70px"></textarea>
+      <textarea id="ssh-key" spellcheck="false" placeholder="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5 you@laptop" style="min-height:70px"></textarea>
       <div id="ssh-msg" class="sub"></div>
     </div>
     <div class="modal-actions">
@@ -1594,7 +1599,7 @@ start();
 <dialog class="modal" id="upd-dlg">
   <div class="modal-body">
     <h2 id="upd-title">Updating bobcat-gw</h2>
-    <p id="upd-state" class="busy">Downloading and installing…</p>
+    <p id="upd-state" class="busy">Downloading and installing</p>
     <pre class="log" id="upd-log"></pre>
   </div>
   <div class="modal-actions"><button class="btn" id="upd-close" type="button">Close</button></div>
@@ -1602,7 +1607,7 @@ start();
 <dialog class="modal" id="reboot-dlg">
   <div class="modal-body">
     <h2>Rebooting the gateway</h2>
-    <p id="reboot-status" class="busy">Waiting for the gateway to shut down…</p>
+    <p id="reboot-status" class="busy">Waiting for the gateway to shut down</p>
     <p class="hint" style="font-size:13px">This page reloads when the gateway is back. You will need to sign in again.</p>
   </div>
   <div class="modal-actions"><button class="btn" id="reboot-close" type="button">Close</button></div>

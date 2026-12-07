@@ -38,7 +38,7 @@
   - service logs, system health, time sync status, and the gateway's time zone
 - **Password-protected**: one password for the web UI and root, and SSH stays off until you turn it on.
 - **Ethernet or WiFi**: the built-in WiFi works, set up from the web UI, including hidden networks and WPA2/WPA3-Enterprise (802.1X: PEAP or TTLS). With both connected, Ethernet is used and WiFi takes over if it goes down.
-- **Remote access** through Tailscale, set up from the web UI.
+- **Remote access** through Tailscale, set up from the web UI, optionally with HTTPS for the web UI (a real certificate at `https://<name>.<tailnet>.ts.net`, through Tailscale Serve).
 - **Updates from GitHub**: the web UI tells you when a new release is out, and installs it with one click when you choose (or `bobcat-gw-update` over SSH), keeping your settings.
 - **Boot protection**: the kernel, device tree and U-Boot packages are held, so `apt upgrade` can't replace them with versions that don't boot on the Bobcat.
 - **Nothing on the eMMC is touched.** Everything runs from the microSD card; remove the card and the Bobcat boots its original Helium firmware.
@@ -132,7 +132,7 @@ Open `http://<gateway-ip>/` (or `http://<hostname>.local/`) and sign in.
 |---|---|
 | **Dashboard** | Connection state, packet counters, the 24-hour chart, and recent packets |
 | **LNS** | Connection method (or monitor only), preset, region, for US915/AU915 the sub-band, and the gateway's location. Keys and certificates can be pasted or loaded from a file. Saving restarts the backend with the new settings. |
-| **Network** | The interfaces, WiFi (scan, connect, forget), and Tailscale |
+| **Network** | The interfaces, WiFi (scan, connect, forget), and Tailscale (including **Tailscale HTTPS** for this web UI) |
 | **System** | Health, the hostname, updates, boot protection status, time sync and time zone, service logs, restarting the services, rebooting, SSH on/off, and the password (for the web UI and root) |
 
 ### The Things Network
@@ -282,7 +282,7 @@ The **What's new** link on the System tab opens the tag's page, with or without 
 - The packet forwarder channel plans cover EU868, US915, AU915, AS923-1 and KR920. With Basics Station the network server sends the channel plan.
 - WiFi is 2.4 GHz only (the BCM43430 has no 5 GHz), and enterprise WiFi doesn't support EAP-TLS (client certificates).
 - No GPS, so no Class B beacons and no fine timestamps.
-- The web UI is plain HTTP for the local network. Don't expose port 80 to the internet; use Tailscale for remote access.
+- The web UI is plain HTTP on the local network. Don't expose port 80 to the internet; use Tailscale for remote access. Over Tailscale it can also be HTTPS: tick **Tailscale HTTPS** on the Network tab, after turning on MagicDNS and HTTPS Certificates on the DNS page of the Tailscale admin console. The certificate's name (`<name>.<tailnet>.ts.net`) is published in public Certificate Transparency logs, as for every Let's Encrypt certificate; the gateway itself stays reachable only from your tailnet.
 
 ## Credits
 

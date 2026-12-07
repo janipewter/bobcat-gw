@@ -85,7 +85,8 @@ DEFAULT_CONFIG = {
     # Where the gateway is (WGS84 degrees, metres above sea level); None = not set. The packet
     # forwarder reports it in its status messages (Semtech UDP and MQTT); Basics Station can't.
     "location": {"lat": None, "lon": None, "alt": None},
-    "tailscale": {"hostname": "", "ssh": False},
+    # https: serve this web UI over HTTPS on the tailnet (Tailscale Serve, port 443)
+    "tailscale": {"hostname": "", "ssh": False, "https": False},
     # must_change: still on the default password (DEFAULT_PASSWORD); the web UI only lets you
     # change it until then. An empty hash means the default password too.
     "web": {"password_hash": "", "must_change": False},
@@ -1637,6 +1638,7 @@ class Tailscale:
         self.login_proc = None  # a `tailscale up` that is waiting for a browser login
         self.message = ""
         self.serve_checked = 0
+        self.https_note = ""    # why HTTPS on the tailnet isn't on, when it was asked for
 
     @staticmethod
     def installed():
@@ -1646,35 +1648,89 @@ class Tailscale:
     def kernel_tun():
         return os.path.exists("/dev/net/tun")
 
-    def ensure_serve(self):
-        """Forward tailnet port 80 to this web UI in userspace-networking mode (no
-        /dev/net/tun), where that is the only way to reach it over Tailscale. With a TUN
-        device the UI is already reachable on the tailnet address, and a serve rule makes
-        tailscaled bind <tailnet ip>:80 itself: if it does that before this program starts,
-        our bind to 0.0.0.0:80 fails. So remove the rule there. Idempotent; re-checked at
-        most every 30 s."""
+    def ensure_serve(self, dns_name="", cert_domains=()):
+        """Keep tailscaled's serve config in step with this web UI. Idempotent; re-checked at
+        most every 30 s.
+
+        Plain TCP port 80: in userspace-networking mode (no /dev/net/tun) forwarding it is the
+        only way to reach the UI over Tailscale. With a TUN device the UI is already reachable on
+        the tailnet address, and a serve rule makes tailscaled bind <tailnet ip>:80 itself: if it
+        does that before this program starts, our bind to 0.0.0.0:80 fails. So remove it there.
+
+        HTTPS port 443, when the user turned it on: https://<name>.<tailnet>.ts.net/ proxied
+        to this UI, with a certificate tailscaled gets from Let's Encrypt. Only a rule that
+        proxies to this UI counts as ours; any other use of port 443 is left alone."""
         if time.time() - self.serve_checked < 30:
             return
         self.serve_checked = time.time()
         rc, out = run(["tailscale", "serve", "status", "--json"], timeout=10)
         try:
-            ok = "80" in (json.loads(out).get("TCP") or {})
+            sc = json.loads(out) or {}
         except ValueError:
-            ok = False
+            sc = {}
+        tcp = sc.get("TCP") or {}
         if self.kernel_tun():
-            if ok:
+            if "80" in tcp:
                 run(["tailscale", "serve", "--tcp=80", "off"], timeout=20)
-            return
-        if not ok:
+        elif "80" not in tcp:
             rc, out = run(["tailscale", "serve", "--bg", "--tcp=80", "tcp://127.0.0.1:%d" % WEB_PORT], timeout=20)
             if rc != 0:
                 self.message = "Could not publish the web UI on the tailnet: " + out.strip()[:160]
+        self._ensure_https(sc, dns_name, cert_domains)
+
+    def _ensure_https(self, sc, dns_name, cert_domains):
+        want = bool(self.store.get()["tailscale"].get("https"))
+        target = "http://127.0.0.1:%d" % WEB_PORT
+        ours = stale = other = False
+        for hostport, web in (sc.get("Web") or {}).items():
+            if not hostport.endswith(":443"):
+                continue
+            handlers = (web or {}).get("Handlers") or {}
+            if list(handlers) == ["/"] and (handlers["/"] or {}).get("Proxy") == target:
+                if hostport == dns_name + ":443":
+                    ours = True
+                else:
+                    stale = True    # ours, for the name the gateway had before a rename
+            else:
+                other = True
+        if "443" in (sc.get("TCP") or {}) and not (ours or stale or other):
+            other = True            # a plain TCP forward on 443
+        if stale and not other:
+            run(["tailscale", "serve", "--https=443", "off"], timeout=20)
+        if not want:
+            self.https_note = ""
+            if ours and not other:
+                run(["tailscale", "serve", "--https=443", "off"], timeout=20)
+            return
+        if ours:
+            self.https_note = ""
+        elif other:
+            self.https_note = "Port 443 on the tailnet is already used by another Tailscale Serve setting; left as it is."
+        elif not dns_name or dns_name not in cert_domains:
+            self.https_note = ("HTTPS certificates are off for this tailnet: turn on MagicDNS and HTTPS "
+                               "Certificates in the Tailscale admin console (DNS page).")
+        else:
+            rc, out = run(["tailscale", "serve", "--bg", "--https=443", target], timeout=30)
+            self.https_note = "" if rc == 0 else "Could not turn on HTTPS: " + out.strip()[:160]
+
+    def https_active(self):
+        """Whether the HTTPS rule for this UI is in place (after ensure_serve)."""
+        return bool(self.store.get()["tailscale"].get("https")) and not self.https_note
+
+    def set_https(self, on):
+        with self.lock:
+            cfg = self.store.get()
+            cfg["tailscale"]["https"] = bool(on)
+            self.store.save(cfg)
+            self.serve_checked = 0      # apply at the next status check (the page asks straight away)
+            self.message = ("HTTPS for the web UI is on: use the https:// link below." if on
+                            else "HTTPS for the web UI is off.")
 
     def status(self):
         cfg = self.store.get()["tailscale"]
         out = {"installed": self.installed(), "state": "not-installed", "message": self.message,
                "hostname": cfg.get("hostname", ""), "ssh": bool(cfg.get("ssh")),
-               "default_hostname": os.uname().nodename}
+               "https": bool(cfg.get("https")), "default_hostname": os.uname().nodename}
         if not out["installed"]:
             return out
         rc, txt = run(["tailscale", "status", "--json"], timeout=10)
@@ -1695,8 +1751,10 @@ class Tailscale:
         out["login_pending"] = bool(self.login_proc and self.login_proc.poll() is None)
         out["mode"] = "kernel" if self.kernel_tun() else "userspace"
         if out["state"] == "connected":
-            self.ensure_serve()
-            out["web_urls"] = (["http://%s/" % out["dns_name"]] if out["dns_name"] else []) +                               ["http://%s/" % ip for ip in out["ips"] if ":" not in ip]
+            self.ensure_serve(out["dns_name"], d.get("CertDomains") or ())
+            out["https_note"] = self.https_note
+            out["web_urls"] = (["https://%s/" % out["dns_name"]] if out["dns_name"] and self.https_active() else []) + \
+                              (["http://%s/" % out["dns_name"]] if out["dns_name"] else []) +                               ["http://%s/" % ip for ip in out["ips"] if ":" not in ip]
         return out
 
     def _stop_login(self):
@@ -1714,10 +1772,11 @@ class Tailscale:
             raise ValueError("Tailscale hostname may only contain letters, digits and hyphens.")
         authkey = (authkey or "").strip()
         if authkey and not TS_KEY_RE.match(authkey):
-            raise ValueError("That does not look like a Tailscale auth key (tskey-...).")
+            raise ValueError("That does not look like a Tailscale auth key (it starts with tskey-).")
         with self.lock:
             cfg = self.store.get()
-            cfg["tailscale"] = {"hostname": hostname, "ssh": bool(ssh)}
+            cfg["tailscale"] = {"hostname": hostname, "ssh": bool(ssh),
+                                "https": bool(cfg.get("tailscale", {}).get("https"))}
             self.store.save(cfg)
             run(["systemctl", "enable", "--now", "tailscaled"], timeout=60)
             self._stop_login()
@@ -1903,7 +1962,7 @@ def ssh_enable(key):
     key = (key or "").strip()
     st = ssh_status()
     if key and not SSH_KEY_RE.match(key):
-        raise ValueError("That doesn't look like an SSH public key (ssh-ed25519 AAAA... or similar).")
+        raise ValueError("That doesn't look like an SSH public key (it starts with ssh-ed25519, ssh-rsa or similar).")
     if not (key or st["root_password"] or st["keys"]):
         raise ValueError("root has no password yet. Change the web UI password first, or add a public key.")
     if key:
@@ -2589,10 +2648,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
             except (ValueError, RuntimeError) as e:
                 return self.send_json({"error": str(e), "wifi": APP.net.wifi_status()}, 400)
             return self.send_json({"ok": True, "message": msg, "wifi": APP.net.wifi_status()})
-        if a in ("ts_up", "ts_down", "ts_logout"):
+        if a in ("ts_up", "ts_down", "ts_logout", "ts_https"):
             try:
                 if a == "ts_up":
                     APP.ts.up(body.get("hostname", ""), body.get("ssh", False), body.get("authkey", ""))
+                elif a == "ts_https":
+                    APP.ts.set_https(bool(body.get("on")))
                 elif a == "ts_down":
                     APP.ts.down()
                 else:

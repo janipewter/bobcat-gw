@@ -362,5 +362,78 @@ class Wifi(unittest.TestCase):
                          ["enterprise", "sae", "psk", "psk", "open", "open"])
 
 
+class TailscaleServe(unittest.TestCase):
+    """ensure_serve against a fake `tailscale serve`: the HTTPS rule for the web UI goes on and
+    off with the setting, and nobody else's use of port 443 is touched."""
+    NAME = "gw.tail1234.ts.net"
+    TARGET = "http://127.0.0.1:%d" % bg.WEB_PORT
+
+    def setUp(self):
+        self.calls, self.serve_json = [], {}
+        self._run = bg.run
+
+        def fake_run(cmd, timeout=30, check=False):
+            self.calls.append(cmd)
+            if cmd[:3] == ["tailscale", "serve", "status"]:
+                return 0, json.dumps(self.serve_json)
+            return 0, ""
+        bg.run = fake_run
+        self.ts = bg.Tailscale(bg.ConfigStore())
+        self.ts.kernel_tun = lambda: True
+
+    def tearDown(self):
+        bg.run = self._run
+
+    def ours(self, name=None):
+        return {"TCP": {"443": {"HTTPS": True}},
+                "Web": {(name or self.NAME) + ":443": {"Handlers": {"/": {"Proxy": self.TARGET}}}}}
+
+    def check(self, https, serve_json, certs=(NAME,)):
+        cfg = self.ts.store.get()
+        cfg["tailscale"]["https"] = https
+        self.ts.store.save(cfg)
+        self.serve_json, self.calls = serve_json, []
+        self.ts.serve_checked = 0
+        self.ts.ensure_serve(self.NAME, certs)
+        return [c for c in self.calls if c[:3] != ["tailscale", "serve", "status"]]
+
+    def test_turns_on(self):
+        self.assertEqual(self.check(True, {}), [["tailscale", "serve", "--bg", "--https=443", self.TARGET]])
+        self.assertEqual(self.ts.https_note, "")
+
+    def test_already_on_does_nothing(self):
+        self.assertEqual(self.check(True, self.ours()), [])
+        self.assertTrue(self.ts.https_active())
+
+    def test_turns_off_only_ours(self):
+        self.assertEqual(self.check(False, self.ours()), [["tailscale", "serve", "--https=443", "off"]])
+        other = {"TCP": {"443": {"HTTPS": True}},
+                 "Web": {self.NAME + ":443": {"Handlers": {"/": {"Proxy": "http://127.0.0.1:3000"}}}}}
+        self.assertEqual(self.check(False, other), [])
+
+    def test_leaves_other_use_of_443(self):
+        other = {"TCP": {"443": {"TCPForward": "127.0.0.1:8443"}}}
+        self.assertEqual(self.check(True, other), [])
+        self.assertIn("already used", self.ts.https_note)
+        self.assertFalse(self.ts.https_active())
+
+    def test_needs_certificates(self):
+        self.assertEqual(self.check(True, {}, certs=()), [])
+        self.assertIn("HTTPS Certificates", self.ts.https_note)
+
+    def test_renamed_gateway_moves_rule(self):
+        self.assertEqual(self.check(True, self.ours("old-name.tail1234.ts.net")),
+                         [["tailscale", "serve", "--https=443", "off"],
+                          ["tailscale", "serve", "--bg", "--https=443", self.TARGET]])
+
+    def test_connect_keeps_https_setting(self):
+        cfg = self.ts.store.get()
+        cfg["tailscale"]["https"] = True
+        self.ts.store.save(cfg)
+        self.ts.installed = lambda: True
+        self.ts.up("gw", False, "tskey-auth-test0123456789")   # an auth key: runs through fake_run
+        self.assertTrue(self.ts.store.get()["tailscale"]["https"])
+
+
 if __name__ == "__main__":
     unittest.main()
